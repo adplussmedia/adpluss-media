@@ -1,0 +1,10 @@
+import express from 'express';
+import { getServices, getServiceBySlug, createService, updateService, deleteService } from '../controllers/serviceController.js';
+import { protect, optionalProtect } from '../middleware/auth.js';
+const router = express.Router();
+router.get('/', optionalProtect, getServices);
+router.get('/:slug', getServiceBySlug);
+router.post('/', protect, createService);
+router.put('/:id', protect, updateService);
+router.delete('/:id', protect, deleteService);
+export default router;

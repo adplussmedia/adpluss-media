@@ -1,0 +1,25 @@
+{
+  "name": "adpluss-media",
+  "version": "1.0.0",
+  "description": "AdPluss Media — MERN Stack Website (Public Website, Admin Dashboard & Backend API)",
+  "private": true,
+  "scripts": {
+    "client": "npm --prefix client run dev",
+    "server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "build:client": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "install:all": "npm --prefix client install && npm --prefix server install"
+  },
+  "keywords": [
+    "mern",
+    "marketing-agency",
+    "adpluss",
+    "react",
+    "express",
+    "mongodb"
+  ],
+  "author": "AdPluss Media Team",
+  "license": "ISC"
+}

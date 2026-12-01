@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #FFFFFF;
+  --card: #111116;
+  --raised: #19151F;
+  --border: #302A37;
+  --muted-fg: #B9B2C2;
+  --primary: #8500FF;
+  --accent: #C026FF;
+  --coral: #FF8057;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #FFFFFF;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #302A37;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8500FF;
+  }
+}
+
+/* ── Signature Reference Gradients ── */
+.gradient-text {
+  background: linear-gradient(to right, #8500FF, #C026FF, #FF8057);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(to right, #8500FF, #C026FF, #FF8057);
+}
+
+.btn-gradient-pill {
+  background: linear-gradient(90deg, #8500FF 0%, #C026FF 65%, rgba(25, 21, 31, 0.9) 100%);
+  border: 1px solid rgba(192, 38, 255, 0.45);
+  box-shadow: 0 0 28px rgba(133, 0, 255, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-gradient-pill:hover {
+  box-shadow: 0 0 42px rgba(192, 38, 255, 0.65);
+  border-color: rgba(255, 128, 87, 0.55);
+}
+
+/* ── Brand Surfaces ── */
+.bg-brand-surface {
+  background-color: #111116;
+}
+
+.bg-brand-raised {
+  background-color: #19151F;
+}
+
+.border-brand-line {
+  border-color: #302A37;
+}
+
+.text-brand-muted {
+  color: #B9B2C2;
+}
+
+/* ── Section Eyebrow ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: #B9B2C2;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(to right, #8500FF, #C026FF);
+}
+
+/* ── Film Grain Overlay (disabled fixed full-viewport composite for 60fps scroll) ── */
+.grain {
+  position: relative;
+}
+
+/* ── Outlined Marquee Display Text ── */
+.marquee-outline {
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-text-stroke: 1.5px rgba(185, 178, 194, 0.38);
+  color: transparent;
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+}
+
+.marquee-outline:hover {
+  color: #FFFFFF;
+  -webkit-text-stroke-color: transparent;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ── Floating & Spin Keyframes (Hero Orb) ── */
+@keyframes float-y {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow 55s linear infinite reverse;
+}
+
+/* ── Spotlight Hover Glow ── */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(133, 0, 255, 0.14),
+    rgba(192, 38, 255, 0.04) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Performance: only promote card image wrappers that actually animate on hover ── */
+.img-card-wrap {
+  backface-visibility: hidden;
+}
+
+.group:hover .img-card-wrap img {
+  will-change: transform;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-float-y,
+  .animate-spin-slow,
+  .animate-spin-slow-reverse {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
