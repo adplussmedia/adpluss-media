@@ -29,12 +29,12 @@ const FacebookIcon = ({ size = 16 }) => (
 export default function Footer() {
   const [settings, setSettings] = useState({
     agencyName: 'AdPluss Media',
-    email: 'mohitsalvi227@gmail.com',
-    phone: '+91 99747 37469',
+    email: 'adplussmedia@gmail.com',
+    phone: '+91 9081430119',
     address: 'Ahmedabad, India',
-    instagram: '#',
+    instagram: 'https://www.instagram.com/adplussmedia?hvrq=MTF1d2IwNjk2OHF1Nw%3D%3D',
     linkedin: '#',
-    facebook: '#',
+    facebook: 'https://www.facebook.com/share/1N425Y4KuZ/',
   });
 
   useEffect(() => {
@@ -174,13 +174,23 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-[#B9B2C2]">
                 <Mail size={16} className="mt-0.5 text-[#C026FF] shrink-0" />
-                <a href={`mailto:${settings.email}`} className="hover:text-white transition-colors break-all">
+                <a
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(settings.email)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors break-all"
+                >
                   {settings.email}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-[#B9B2C2]">
                 <Phone size={16} className="mt-0.5 text-[#C026FF] shrink-0" />
-                <a href={`tel:${settings.phone}`} className="hover:text-white transition-colors">
+                <a
+                  href={`https://wa.me/${(settings.whatsapp || settings.phone || '919081430119').replace(/\D/g, '')}?text=${encodeURIComponent("Hi AdPluss Media! I'd like to discuss a digital marketing project.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
                   {settings.phone}
                 </a>
               </li>

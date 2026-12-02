@@ -382,10 +382,12 @@ const seed = async () => {
       await Settings.create({
         agencyName: 'AdPluss Media',
         tagline: 'We Make Brands Impossible to Ignore.',
-        email: 'mohitsalvi227@gmail.com',
-        phone: '+91 99747 37469',
-        whatsapp: '+91 99747 37469',
+        email: 'adplussmedia@gmail.com',
+        phone: '+91 9081430119',
+        whatsapp: '+91 9081430119',
         address: 'Ahmedabad, India',
+        instagram: 'https://www.instagram.com/adplussmedia?hvrq=MTF1d2IwNjk2OHF1Nw%3D%3D',
+        facebook: 'https://www.facebook.com/share/1N425Y4KuZ/',
       });
       console.log('✅ Seeded reference agency settings');
     }

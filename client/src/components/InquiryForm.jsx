@@ -22,9 +22,9 @@ const BUDGET_OPTIONS = [
 
 export default function InquiryForm({ sectionId = 'start-a-project' }) {
   const [settings, setSettings] = useState({
-    email: 'mohitsalvi227@gmail.com',
-    phone: '+91 99747 37469',
-    whatsapp: '+91 99747 37469',
+    email: 'adplussmedia@gmail.com',
+    phone: '+91 9081430119',
+    whatsapp: '+91 9081430119',
     address: 'Ahmedabad, India',
   });
 
@@ -238,7 +238,7 @@ export default function InquiryForm({ sectionId = 'start-a-project' }) {
                     name="phone"
                     value={form.phone}
                     onChange={handleChange}
-                    placeholder="+91 99747 37469"
+                    placeholder="+91 9081430119"
                     className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-[#302A37] text-white text-sm placeholder:text-[#B9B2C2]/45 focus:outline-none focus:border-[#8500FF] transition-colors"
                   />
                 </div>

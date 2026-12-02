@@ -2,7 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function WhatsAppButton({
-  phone = '919974737469',
+  phone = '919081430119',
   message = "Hi AdPluss Media! I'd like to discuss a digital marketing project.",
 }) {
   const whatsappUrl = `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;

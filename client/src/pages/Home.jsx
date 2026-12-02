@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   BarChart3,
   ChevronDown,
@@ -21,11 +20,10 @@ import SectionReveal from '../components/SectionReveal';
 import LazyImage from '../components/LazyImage';
 import usePageTitle from '../hooks/usePageTitle';
 import { ServiceIcon } from '../utils/serviceIcon';
-import { getServices, getPortfolio, getPackages } from '../services/api';
+import { getServices, getPortfolio } from '../services/api';
 import {
   fallbackServices,
   fallbackPortfolio,
-  fallbackPackages,
   creativeShowcaseItems,
   referenceFaqs,
 } from '../data/fallbackData';
@@ -71,7 +69,6 @@ export default function Home() {
 
   const [services, setServices] = useState(fallbackServices);
   const [projects, setProjects] = useState(fallbackPortfolio.slice(0, 4));
-  const [packages, setPackages] = useState(fallbackPackages.slice(0, 3));
   const [openFaq, setOpenFaq] = useState(0);
 
   const heroRef = useRef(null);
@@ -87,11 +84,6 @@ export default function Home() {
     getPortfolio()
       .then((r) => {
         if (r.data?.length) setProjects(r.data.slice(0, 4));
-      })
-      .catch(() => { });
-    getPackages()
-      .then((r) => {
-        if (r.data?.length) setPackages(r.data.slice(0, 3));
       })
       .catch(() => { });
   }, []);
@@ -522,96 +514,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════ 8. PRICING ══════════ */}
-      <section className="py-24 sm:py-28 px-4 sm:px-6 border-t border-[#302A37]/70">
-        <div className="max-w-7xl mx-auto">
-          <SectionReveal className="text-center max-w-2xl mx-auto mb-16">
-            <div className="eyebrow mb-4">Pricing</div>
-            <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.05em] text-white mb-4">
-              Plans That Scale <span className="gradient-text">With You.</span>
-            </h2>
-            <p className="text-[#B9B2C2] text-sm sm:text-base">
-              Ad spend is never included — you pay platforms directly and keep full control.
-            </p>
-          </SectionReveal>
-
-          <div className="grid lg:grid-cols-3 gap-7 items-stretch">
-            {packages.map((pkg, i) => {
-              const priceLabel =
-                pkg.priceDisplay || (pkg.price ? `₹${pkg.price.toLocaleString()}` : 'Custom');
-              const billingLabel =
-                pkg.billingType === 'monthly'
-                  ? '/month'
-                  : pkg.billingType === 'yearly'
-                    ? '/year'
-                    : '';
-              const ctaText =
-                pkg.ctaLabel ||
-                (pkg.name?.includes('Starter')
-                  ? 'Start Growing'
-                  : pkg.isPopular
-                    ? 'Book a Consultation'
-                    : 'Partner With Us');
-
-              return (
-                <SectionReveal key={pkg._id || pkg.name} delay={i * 0.08}>
-                  <SpotlightCard
-                    className={`relative p-8 rounded-3xl border h-full flex flex-col justify-between ${pkg.isPopular
-                      ? 'bg-[#19151F] border-[#8500FF] shadow-[0_0_60px_rgba(133,0,255,0.22)]'
-                      : 'bg-[#111116] border-[#302A37] hover:border-[#8500FF]/60'
-                      }`}
-                  >
-                    {pkg.isPopular && (
-                      <>
-                        <div className="absolute top-0 left-8 right-8 h-[2px] gradient-bg rounded-full" />
-                        <span className="inline-block self-start px-3 py-1 rounded-full bg-gradient-to-r from-[#8500FF] to-[#C026FF] text-white text-[10px] font-bold tracking-[0.2em] uppercase mb-5">
-                          Most Popular
-                        </span>
-                      </>
-                    )}
-
-                    <div>
-                      <h3 className="font-display text-2xl font-bold text-white mb-2">{pkg.name}</h3>
-                      <p className="text-[#B9B2C2] text-sm mb-6">{pkg.description}</p>
-
-                      <div className="flex items-baseline gap-1.5 mb-7 pb-7 border-b border-[#302A37]">
-                        <span className="font-display text-4xl font-bold text-white">{priceLabel}</span>
-                        {billingLabel && (
-                          <span className="text-[#B9B2C2] text-sm">{billingLabel}</span>
-                        )}
-                      </div>
-
-                      <ul className="space-y-3.5 mb-8">
-                        {(pkg.features || []).map((feat) => (
-                          <li key={feat} className="flex items-start gap-3 text-sm text-[#B9B2C2]">
-                            <ArrowRight size={15} className="text-[#C026FF] mt-0.5 shrink-0" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <a
-                      href="#start-a-project"
-                      className={`group flex items-center justify-center gap-2 w-full py-3.5 rounded-full text-sm font-semibold transition-all ${pkg.isPopular
-                        ? 'btn-gradient-pill text-white'
-                        : 'border border-[#302A37] bg-[#050505] text-white hover:border-[#C026FF]'
-                        }`}
-                    >
-                      <span>{ctaText}</span>
-                      <ArrowUpRight
-                        size={15}
-                        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </a>
-                  </SpotlightCard>
-                </SectionReveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* ══════════ 9. FAQ ══════════ */}
       <section className="py-24 sm:py-28 px-4 sm:px-6 border-t border-[#302A37]/70">
         <div className="max-w-4xl mx-auto">
@@ -704,7 +606,7 @@ export default function Home() {
                 />
               </a>
               <a
-                href="https://wa.me/919974737469"
+                href="https://wa.me/919081430119"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 px-8 py-4 rounded-full border border-[#302A37] bg-[#111116] text-sm font-semibold text-white hover:border-[#C026FF] transition-all"

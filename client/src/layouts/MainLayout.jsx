@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function MainLayout() {
   const location = useLocation();
   const [loading, setLoading] = useState(true);
-  const [whatsapp, setWhatsapp] = useState('919974737469');
+  const [whatsapp, setWhatsapp] = useState('919081430119');
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1100);

@@ -39,8 +39,8 @@ export default function LegalPage({ type = 'privacy' }) {
               <h2 className="font-display text-xl font-bold text-white pt-2">Contact</h2>
               <p>
                 For privacy questions or data removal requests, email us at{' '}
-                <a href="mailto:mohitsalvi227@gmail.com" className="text-[#C026FF] hover:underline">
-                  mohitsalvi227@gmail.com
+                <a href="mailto:adplussmedia@gmail.com" className="text-[#C026FF] hover:underline">
+                  adplussmedia@gmail.com
                 </a>.
               </p>
             </>
@@ -60,8 +60,8 @@ export default function LegalPage({ type = 'privacy' }) {
               <h2 className="font-display text-xl font-bold text-white pt-2">Contact</h2>
               <p>
                 Questions regarding these terms can be directed to{' '}
-                <a href="mailto:mohitsalvi227@gmail.com" className="text-[#C026FF] hover:underline">
-                  mohitsalvi227@gmail.com
+                <a href="mailto:adplussmedia@gmail.com" className="text-[#C026FF] hover:underline">
+                  adplussmedia@gmail.com
                 </a>.
               </p>
             </>
