@@ -1,9 +1,16 @@
 import axios from 'axios';
 
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const baseURL = rawApiUrl
+  ? rawApiUrl.endsWith('/api')
+    ? rawApiUrl
+    : `${rawApiUrl}/api`
+  : import.meta.env.PROD
+    ? 'https://adpluss-media-api.onrender.com/api'
+    : '/api';
+
 const api = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_URL ||
-    (import.meta.env.PROD ? 'https://adpluss-media-api.onrender.com/api' : '/api'),
+  baseURL,
   withCredentials: true,
 });
 
