@@ -19,23 +19,11 @@ import settingsRoutes from './routes/settingsRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(helmet());
-const allowedOrigins = [
-  ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((u) => u.trim()) : []),
-  'https://adpluss-media-git-main-adpluss-media.vercel.app',
-  'http://localhost:5173',
-  'http://localhost:4173',
-];
-
 app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
-      callback(null, true);
-    } else {
-      callback(new Error(`CORS blocked origin: ${origin}`));
-    }
-  },
+  origin: true,
   credentials: true,
 }));
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: { message: 'Too many login attempts, try again later.' } });

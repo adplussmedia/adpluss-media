@@ -12,14 +12,6 @@ const SERVICE_OPTIONS = [
   'Branding & Strategy',
 ];
 
-const BUDGET_OPTIONS = [
-  'Under ₹25,000',
-  '₹25,000 – ₹50,000',
-  '₹50,000 – ₹1,00,000',
-  '₹1,00,000+',
-  'Not sure yet',
-];
-
 export default function InquiryForm({ sectionId = 'start-a-project' }) {
   const [settings, setSettings] = useState({
     email: 'adplussmedia@gmail.com',
@@ -33,8 +25,6 @@ export default function InquiryForm({ sectionId = 'start-a-project' }) {
     email: '',
     phone: '',
     company: '',
-    website: '',
-    budget: '',
     message: '',
     consent: true,
   });
@@ -81,12 +71,8 @@ export default function InquiryForm({ sectionId = 'start-a-project' }) {
         email: form.email.trim(),
         phone: form.phone.trim(),
         company: form.company.trim(),
-        website: form.website.trim(),
         service: selectedServices.join(', ') || 'General Inquiry',
-        budget: form.budget || 'Not sure yet',
-        message: form.website.trim()
-          ? `${form.message.trim()}\n\nWebsite: ${form.website.trim()}`
-          : form.message.trim(),
+        message: form.message.trim(),
       });
       setSubmitted(true);
       setForm({
@@ -94,8 +80,6 @@ export default function InquiryForm({ sectionId = 'start-a-project' }) {
         email: '',
         phone: '',
         company: '',
-        website: '',
-        budget: '',
         message: '',
         consent: true,
       });
@@ -253,39 +237,6 @@ export default function InquiryForm({ sectionId = 'start-a-project' }) {
                     placeholder="Brand or company"
                     className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-[#302A37] text-white text-sm placeholder:text-[#B9B2C2]/45 focus:outline-none focus:border-[#8500FF] transition-colors"
                   />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B9B2C2] mb-2">
-                    Website
-                  </label>
-                  <input
-                    name="website"
-                    value={form.website}
-                    onChange={handleChange}
-                    placeholder="https://yourbrand.com"
-                    className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-[#302A37] text-white text-sm placeholder:text-[#B9B2C2]/45 focus:outline-none focus:border-[#8500FF] transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B9B2C2] mb-2">
-                    Marketing Budget
-                  </label>
-                  <select
-                    name="budget"
-                    value={form.budget}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-[#050505] border border-[#302A37] text-white text-sm focus:outline-none focus:border-[#8500FF] transition-colors"
-                  >
-                    <option value="">Select monthly budget</option>
-                    {BUDGET_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
 
